@@ -38,3 +38,7 @@ venv/
 Thumbs.db
 *.swp
 *.swo
+
+# Local agent workflow files
+AGENTS.md
+SKILLS.md
