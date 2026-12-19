@@ -33,6 +33,7 @@ __pycache__/
 venv/
 
 # OS & Editor files
+.vscode/
 .DS_Store
 Thumbs.db
 *.swp
