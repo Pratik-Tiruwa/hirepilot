@@ -2,6 +2,7 @@ import { getAuth } from "firebase-admin/auth";
 import { app } from "../configs/firebase.js";
 import User from "../models/user.model.js";
 import crypto from "crypto";
+import redis from "../../../shared/redis/redis.js";
 
 export const GoogleAuth = async (req, res) => {
   try {
@@ -22,6 +23,18 @@ export const GoogleAuth = async (req, res) => {
     }
 
     const sessionId = crypto.randomUUID();
+
+    await redis.set(
+      `session:${sessionId}`,
+      JSON.stringify({
+        userId: user._id,
+        name: user.name,
+        email: user.email,
+        interviewCoin: user.interviewCoin,
+      }),
+      "EX",
+      7 * 24 * 60 * 60,
+    );
 
     res.cookie("session", sessionId, {
       httpOnly: true,
