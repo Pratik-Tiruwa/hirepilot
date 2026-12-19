@@ -8,6 +8,9 @@ node_modules/
 .env.local
 .env.*.local
 
+# Firebase credentials
+serviceAccountKey.json
+
 # Production & build outputs
 dist/
 build/
