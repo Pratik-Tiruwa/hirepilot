@@ -50,3 +50,25 @@ export const GoogleAuth = async (req, res) => {
       .json({ message: "google auth error", error: error.message });
   }
 };
+
+export const logout = async (req, res) => {
+  try {
+    const sessionId = req.cookies?.session;
+
+    if (sessionId) {
+      await redis.del(`session:${sessionId}`);
+    }
+
+    res.clearCookie("session", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "strict",
+    });
+
+    return res
+      .status(200)
+      .json({ success: true, message: "LogOut Successfully" });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
